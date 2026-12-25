@@ -1390,3 +1390,13 @@ def test_uplift_tree_plot_escapes_names():
     assert "age_&lt;= p10 &ge; 0.5" in dot
     # In the group sizes of all three nodes and the means of the two leaves.
     assert dot.count("R&amp;D &lt;b&gt;:") == 5
+
+
+def test_kernel_uplift_tree_summary_keeps_small_p_values():
+    rng = np.random.default_rng(RANDOM_SEED)
+    treatment = rng.choice(["control", "treatment1"], size=2000)
+    y = rng.binomial(1, np.where(treatment == "control", 0.1, 0.9))
+    tree = UpliftTreeClassifier(control_name="control", max_depth=1)
+    tree.fit(rng.normal(size=(2000, 2)), treatment=treatment, y=y)
+    p_value = tree.fitted_uplift_tree.summary["upliftScore"][1]
+    assert 0 < p_value < 1e-20
