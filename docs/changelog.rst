@@ -62,6 +62,8 @@ Bug Fixes
   land in both halves of the honest split, so about 40% of the estimation rows also took
   part in choosing the splits, which could bias uplift estimates. The predictions of these
   forests change (#1173).
+* Very small p-values of ``FilterSelect``'s LR filter, the bootstrapped RATE and Qini scores
+  and the uplift trees are no longer rounded to 0.
 
 0.18.0 (Oct 2026)
 -----------------
